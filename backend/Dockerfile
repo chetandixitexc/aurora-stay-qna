@@ -10,19 +10,17 @@ RUN pip install --no-cache-dir --upgrade pip
 RUN python -m pip install --no-cache-dir \
     --retries 10 \
     --timeout 300 \
-    filelock
-
-RUN python -m pip install --no-cache-dir \
-    --retries 10 \
-    --timeout 300 \
     --prefer-binary \
     torch \
     --index-url https://download.pytorch.org/whl/cpu \
     --trusted-host download.pytorch.org \
     --trusted-host pypi.org \
-    --trusted-host pythonhosted.org \
+    --trusted-host pythonhosted.org
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir \
+    --retries 10 \
+    --timeout 300 \
+    -r requirements.txt
 
 ENV HF_HOME=/app/huggingface
 
