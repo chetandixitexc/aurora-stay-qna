@@ -4,13 +4,23 @@ FROM python:3.13.15-slim
 WORKDIR /app
 COPY . .
 
+
 RUN pip install --no-cache-dir --upgrade pip
 
-RUN pip install --no-cache-dir \
+RUN python -m pip install --no-cache-dir \
     --retries 10 \
-    --timeout 120 \
+    --timeout 300 \
+    filelock
+
+RUN python -m pip install --no-cache-dir \
+    --retries 10 \
+    --timeout 300 \
+    --prefer-binary \
     torch \
-    --index-url https://download.pytorch.org/whl/cpu
+    --index-url https://download.pytorch.org/whl/cpu \
+    --trusted-host download.pytorch.org \
+    --trusted-host pypi.org \
+    --trusted-host pythonhosted.org \
 
 RUN pip install --no-cache-dir -r requirements.txt
 
