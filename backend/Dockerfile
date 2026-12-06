@@ -7,6 +7,8 @@ COPY . .
 RUN pip install --no-cache-dir --upgrade pip
 
 RUN pip install --no-cache-dir \
+    --retries 10 \
+    timeout 120 \
     torch \
     --index-url https://download.pytorch.org/whl/cpu
 
